@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HDFC MF Facts · FAQ Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%2300D09C'/><path d='M9 19l5-5 4 4 6-7' stroke='white' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>" />
+</head>
+<body>
+  <div class="app">
+    <!-- ============ Sidebar ============ -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="16" fill="url(#g)"/><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00D09C"/><stop offset="1" stop-color="#00A97F"/></linearGradient></defs><path d="M9 19l5-5 4 4 6-7" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">MF Facts</div>
+          <div class="brand-sub">HDFC Mutual Fund · FAQ</div>
+        </div>
+      </div>
+
+      <button class="new-chat" id="newChat">
+        <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+        New chat
+      </button>
+
+      <div class="side-section">
+        <div class="side-title">Sources indexed</div>
+        <ul class="source-list" id="sourceList"></ul>
+        <div class="side-updated">Last updated from sources: <span id="lastUpdated">—</span></div>
+      </div>
+
+      <div class="side-disclaimer">
+        <div class="side-disclaimer-title">
+          <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V6l8-3z"/></svg>
+          Facts-only. No investment advice.
+        </div>
+        <p id="disclaimer"></p>
+      </div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <!-- ============ Main ============ -->
+    <main class="main">
+      <header class="topbar">
+        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+        <div class="topbar-title">HDFC Mutual Fund FAQ Assistant</div>
+        <div class="mode-badge" id="modeBadge" title="LLM mode">…</div>
+      </header>
+
+      <section class="chat" id="chat">
+        <!-- Welcome -->
+        <div class="welcome" id="welcome">
+          <div class="welcome-icon">
+            <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#E6FAF5"/><path d="M9 19l5-5 4 4 6-7" stroke="#00B386" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <h1>Hi! Ask me facts about HDFC Mutual Fund schemes.</h1>
+          <p class="welcome-sub">Expense ratio, exit load, minimum SIP, ELSS lock-in, riskometer, benchmark and more — every answer cites its official source.</p>
+          <div class="facts-pill">
+            <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.4-8 9-4.6-.6-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg>
+            Facts-only. No investment advice.
+          </div>
+          <div class="examples" id="examples"></div>
+          <div class="scheme-strip" id="schemeStrip"></div>
+        </div>
+
+        <div class="messages" id="messages"></div>
+      </section>
+
+      <!-- Composer -->
+      <footer class="composer-wrap">
+        <form class="composer" id="composer" autocomplete="off">
+          <textarea id="input" rows="1" maxlength="500"
+            placeholder="Ask about expense ratio, exit load, SIP, lock-in, riskometer…"></textarea>
+          <button type="submit" class="send" id="sendBtn" aria-label="Send" disabled>
+            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+        </form>
+        <div class="pii-warning" id="piiWarning" hidden>
+          Looks like personal information (PAN, Aadhaar, phone, email, OTP or account number). Please remove it — it won't be sent.
+        </div>
+        <div class="composer-note">
+          <strong>Facts-only. No investment advice.</strong> Sourced from public Groww pages. Never share PAN, Aadhaar, OTPs, phone or email.
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

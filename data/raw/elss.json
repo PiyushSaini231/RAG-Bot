@@ -1,0 +1,94 @@
+{
+  "doc_id": "elss",
+  "page_type": "scheme",
+  "title": "HDFC ELSS Tax Saver Fund Direct Plan Growth",
+  "url": "https://groww.in/mutual-funds/hdfc-elss-tax-saver-fund-direct-plan-growth",
+  "fetched_at": "2026-12-03",
+  "facts": {
+    "scheme_name": "HDFC ELSS Tax Saver Fund Direct Plan Growth",
+    "fund_name": "HDFC ELSS - Tax Saver Fund",
+    "fund_house": "HDFC Mutual Fund",
+    "category": "Equity",
+    "sub_category": "ELSS",
+    "plan_type": "Direct",
+    "option": "Growth",
+    "expense_ratio": "1.18",
+    "exit_load": "Nil",
+    "min_sip_investment": 500,
+    "min_lumpsum_investment": 500,
+    "min_additional_investment": 500,
+    "sip_allowed": true,
+    "lock_in_years": 3,
+    "lock_in_months": 0,
+    "lock_in_days": 0,
+    "riskometer": "Very High",
+    "benchmark": "NIFTY 500 Total Return Index",
+    "fund_managers": [
+      "Amar Kalkundrikar",
+      "Dhruv Muchhal"
+    ],
+    "aum_cr": 15108.43,
+    "nav": 1586.458,
+    "nav_date": "02-Dec-2026",
+    "top_holdings": [
+      {
+        "company": "ICICI Bank Ltd",
+        "sector": "Financial",
+        "weight_pct": 9.48
+      },
+      {
+        "company": "HDFC Bank Ltd",
+        "sector": "Financial",
+        "weight_pct": 7.61
+      },
+      {
+        "company": "Axis Bank Ltd",
+        "sector": "Financial",
+        "weight_pct": 6.44
+      },
+      {
+        "company": "Kotak Mahindra Bank Ltd",
+        "sector": "Financial",
+        "weight_pct": 5.35
+      },
+      {
+        "company": "Bharti Airtel Ltd",
+        "sector": "Technology",
+        "weight_pct": 4.95
+      },
+      {
+        "company": "State Bank of India",
+        "sector": "Financial",
+        "weight_pct": 4.46
+      },
+      {
+        "company": "Maruti Suzuki India Ltd",
+        "sector": "Consumer Discretionary",
+        "weight_pct": 4.15
+      },
+      {
+        "company": "HCL Technologies Ltd",
+        "sector": "Technology",
+        "weight_pct": 3.38
+      },
+      {
+        "company": "SBI Life Insurance Company Ltd",
+        "sector": "Financial",
+        "weight_pct": 2.78
+      },
+      {
+        "company": "Reliance Industries Ltd",
+        "sector": "Energy & Utilities",
+        "weight_pct": 2.56
+      }
+    ],
+    "holdings_date": "2026-10-30",
+    "tax_note": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.",
+    "launch_date": "01-Jan-2013",
+    "stamp_duty": "0.005% (from July 1st, 2020)",
+    "registrar": "Cams",
+    "objective": "The scheme seeks to generate capital appreciation / income from a portfolio, comprising predominantly of equity & equity related instruments.",
+    "isin": "INF179K01YS4"
+  },
+  "sections": []
+}

@@ -1,0 +1,94 @@
+{
+  "doc_id": "flexi_cap",
+  "page_type": "scheme",
+  "title": "HDFC Flexi Cap Direct Plan Growth",
+  "url": "https://groww.in/mutual-funds/hdfc-equity-fund-direct-growth",
+  "fetched_at": "2026-12-03",
+  "facts": {
+    "scheme_name": "HDFC Flexi Cap Direct Plan Growth",
+    "fund_name": "HDFC Flexi Cap Fund",
+    "fund_house": "HDFC Mutual Fund",
+    "category": "Equity",
+    "sub_category": "Flexi Cap",
+    "plan_type": "Direct",
+    "option": "Growth",
+    "expense_ratio": "0.74",
+    "exit_load": "Exit load of 1% if redeemed within 1 year\r\n",
+    "min_sip_investment": 100,
+    "min_lumpsum_investment": 100,
+    "min_additional_investment": 100,
+    "sip_allowed": true,
+    "lock_in_years": null,
+    "lock_in_months": null,
+    "lock_in_days": null,
+    "riskometer": "Very High",
+    "benchmark": "NIFTY 500 Total Return Index",
+    "fund_managers": [
+      "Dhruv Muchhal",
+      "Amit Ganatra"
+    ],
+    "aum_cr": 110441.27,
+    "nav": 2425.877,
+    "nav_date": "02-Dec-2026",
+    "top_holdings": [
+      {
+        "company": "ICICI Bank Ltd",
+        "sector": "Financial",
+        "weight_pct": 9.28
+      },
+      {
+        "company": "HDFC Bank Ltd",
+        "sector": "Financial",
+        "weight_pct": 5.79
+      },
+      {
+        "company": "Axis Bank Ltd",
+        "sector": "Financial",
+        "weight_pct": 5.55
+      },
+      {
+        "company": "State Bank of India",
+        "sector": "Financial",
+        "weight_pct": 3.88
+      },
+      {
+        "company": "Zomato Ltd",
+        "sector": "Technology",
+        "weight_pct": 3.76
+      },
+      {
+        "company": "Kotak Mahindra Bank Ltd",
+        "sector": "Financial",
+        "weight_pct": 3.75
+      },
+      {
+        "company": "SBI Life Insurance Company Ltd",
+        "sector": "Financial",
+        "weight_pct": 3.13
+      },
+      {
+        "company": "Larsen & Toubro Ltd",
+        "sector": "Industrials",
+        "weight_pct": 3.11
+      },
+      {
+        "company": "Bharti Airtel Ltd",
+        "sector": "Technology",
+        "weight_pct": 3.07
+      },
+      {
+        "company": "Interglobe Aviation Ltd",
+        "sector": "Industrials",
+        "weight_pct": 2.88
+      }
+    ],
+    "holdings_date": "2026-10-30",
+    "tax_note": "If you redeem within one year, returns are taxed at 20%. If you redeem after one year, returns exceeding Rs 1.25 lakh in a financial year are taxed at 12.5%.",
+    "launch_date": "01-Jan-2013",
+    "stamp_duty": "0.005% (from July 1st, 2020)",
+    "registrar": "Cams",
+    "objective": "The scheme seeks to generate capital appreciation / income from a portfolio, predominantly invested in equity & equity related instruments.",
+    "isin": "INF179K01UT0"
+  },
+  "sections": []
+}
