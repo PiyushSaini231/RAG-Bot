@@ -45,6 +45,15 @@ def _resp(kind: str, answer: str, title: str, url: str, last_updated: str | None
     }
 
 
+def _clarify() -> dict:
+    names = [p["title"] for p in config.SOURCE_PAGES if p["page_type"] == "scheme"]
+    return _resp(
+        "clarify",
+        "Which scheme do you mean? I have facts for " + ", ".join(names[:-1]) + " and "
+        + names[-1] + ". Please include the scheme name in your question.",
+        AMC_PAGE["title"], AMC_PAGE["url"])
+
+
 def answer_question(question: str) -> dict:
     q = (question or "").strip()
 
@@ -73,17 +82,26 @@ def answer_question(question: str) -> dict:
 
     chunks = retrieve(q)
 
-    # Scheme-specific fact but no scheme named -> ask instead of guessing one.
-    if chunks and not detect_schemes(q) and chunks[0].metadata.get("scheme") != "amc":
-        names = [p["title"] for p in config.SOURCE_PAGES if p["page_type"] == "scheme"]
-        return _resp(
-            "clarify",
-            "Which scheme do you mean? I have facts for " + ", ".join(names[:-1]) + " and "
-            + names[-1] + ". Please include the scheme name in your question.",
-            AMC_PAGE["title"], AMC_PAGE["url"])
+    # No scheme named, but the closest facts are per-scheme ones (e.g. "Expense ratio").
+    # Picking one scheme would be a guess, so we ask instead — but only once the LLM has
+    # confirmed the question is answerable from those facts. Otherwise questions the
+    # sources don't cover (e.g. "How to download a capital-gains statement?") would get
+    # a pointless "which scheme?" instead of an honest "not found".
+    needs_scheme = bool(chunks) and not detect_schemes(q) and chunks[0].metadata.get("scheme") != "amc"
+    if needs_scheme and not config.llm_ready():
+        return _clarify()  # offline mode can't judge relevance; keep the safe behaviour
 
     chunks = [c for c in chunks if c.score >= config.MIN_SIMILARITY]
-    gen = generate(q, chunks)
+    llm_q = q
+    if needs_scheme:
+        llm_q = (f"{q}\n\n(Note: the user did not name a scheme. Set \"found\" to true if the "
+                 "context contains the requested fact for at least one scheme; set it to false "
+                 "only if the context does not contain this kind of information at all.)")
+    gen = generate(llm_q, chunks)
+
+    if gen.found and needs_scheme and (gen.mode == "extractive"
+                                       or (gen.chunk and gen.chunk.metadata.get("scheme") != "amc")):
+        return _clarify()
 
     if not gen.found or not gen.chunk:
         src = gen.chunk.metadata if gen.chunk else {"title": AMC_PAGE["title"], "url": AMC_PAGE["url"]}

@@ -37,7 +37,7 @@ A facts-only FAQ chatbot for HDFC Mutual Fund schemes. It answers from **5 publi
 Run `source .venv/bin/activate` before the commands above.
 
 - **Refresh data** (re-fetch the 5 pages and rebuild the index): `python -m scripts.ingest` or `REINGEST=1 ./run.sh`. Commit the updated `data/raw/` so deploys pick it up.
-- **Evaluate:** `python -m scripts.eval` (22 checks: facts, clarifying questions, refusals, performance questions, PII)
+- **Evaluate:** `python -m scripts.eval` (25 checks: facts, clarifying questions, not-found cases, refusals, performance questions, PII)
 
 ## Behaviour
 
