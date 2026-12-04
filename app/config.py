@@ -72,11 +72,12 @@ DATA_DIR = ROOT_DIR / "data"
 RAW_DIR = DATA_DIR / "raw"
 CHUNKS_FILE = DATA_DIR / "chunks.jsonl"
 CHROMA_DIR = DATA_DIR / "chroma"
+MODELS_DIR = DATA_DIR / "models"
 
 # ---------------------------------------------------------------------------
 # Models
 # ---------------------------------------------------------------------------
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_MODEL = "all-MiniLM-L6-v2 (ONNX, via ChromaDB)"
 CHROMA_COLLECTION = "hdfc_mf_faq"
 
 # LLM provider: "groq", "mistral" or "gemini". Only the chosen provider's key is needed.

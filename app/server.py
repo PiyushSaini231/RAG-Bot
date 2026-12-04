@@ -16,7 +16,7 @@ from app import config
 from app.rag.pipeline import answer_question, corpus_last_updated
 
 log = logging.getLogger("faq")
-for _noisy in ("httpx", "huggingface_hub", "sentence_transformers"):
+for _noisy in ("httpx", "chromadb"):
     logging.getLogger(_noisy).setLevel(logging.WARNING)
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
 

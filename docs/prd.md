@@ -7,7 +7,7 @@
 | **AMC** | HDFC Mutual Fund |
 | **Type** | Demo / working prototype (RAG) |
 | **LLM** | Groq (default, `qwen/qwen3.8-27b`); Mistral AI and Google Gemini supported via `LLM_PROVIDER` |
-| **Embeddings** | `sentence-transformers/all-MiniLM-L6-v2` |
+| **Embeddings** | `all-MiniLM-L6-v2` (ONNX build bundled with ChromaDB; no PyTorch) |
 | **Vector DB** | ChromaDB (local, persistent) |
 
 ---

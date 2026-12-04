@@ -55,7 +55,7 @@ Run alone: `python -m app.rag.phase2_chunker`
 
 ## Phase 3 — Embedding + Indexing (`app/rag/phase3_embedder.py`)
 
-1. Load `all-MiniLM-L6-v2` (`sentence-transformers`), cached as a singleton.
+1. Load `all-MiniLM-L6-v2` via ChromaDB's ONNX build (`onnxruntime`, no PyTorch), cached as a singleton; model files live in `data/models/`.
 2. Encode chunk texts (`normalize_embeddings=True`, batch 32).
 3. Drop & recreate Chroma collection `hdfc_mf_faq` (`hnsw:space=cosine`) at `data/chroma/`.
 4. `collection.add(ids, embeddings, documents, metadatas)`.

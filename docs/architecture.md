@@ -29,7 +29,7 @@
 | Guardrails | `app/rag/guardrails.py` | Regex + keyword classifiers for PII, advice, performance. |
 | Phase 1 | `requests` + `BeautifulSoup` | Fetch only the 5 URLs; extract Next.js `__NEXT_DATA__` structured fields; drop performance fields. |
 | Phase 2 | Custom chunker | "Fact-card" chunks for structured data + recursive splitter for prose. |
-| Phase 3 | `sentence-transformers` + `chromadb` | all-MiniLM-L6-v2 (384-d, normalized), persistent Chroma collection with cosine distance. |
+| Phase 3 | `chromadb` (+ `onnxruntime`) | all-MiniLM-L6-v2 via ChromaDB's ONNX build (384-d, L2-normalized, no PyTorch), persistent Chroma collection with cosine distance. |
 | Phase 4 | Chroma query | Scheme-aware metadata filtering + top-k similarity, relevance threshold. |
 | Phase 5 | Groq & Mistral (OpenAI-compatible HTTPS) / `google-genai` | LLM call (provider set by `LLM_PROVIDER`) with strict system prompt, JSON output, temperature 0.1, retries + backup model. |
 
@@ -51,7 +51,7 @@ Mutual-fund FAQs are short lookups of a single attribute, so a naive fixed-size 
 Each chunk carries metadata: `chunk_id, doc_id, url, title, scheme, topic, fetched_at`.
 
 ### Phase 3 — Embedding + Indexing
-- Model: `all-MiniLM-L6-v2`, `normalize_embeddings=True`.
+- Model: `all-MiniLM-L6-v2`, ONNX build shipped with ChromaDB (`ONNXMiniLM_L6_V2`), vectors L2-normalized. Model files cached in `data/models/`. Chosen over `sentence-transformers` to avoid PyTorch (~1.3 GB smaller, low RAM) so it runs on small hosts like Render's free tier.
 - ChromaDB `PersistentClient(path=data/chroma)`, collection `hdfc_mf_faq`, `hnsw:space=cosine`.
 - Idempotent: collection is dropped & rebuilt on every ingest.
 

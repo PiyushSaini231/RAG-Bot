@@ -36,7 +36,7 @@ A facts-only FAQ chatbot for HDFC Mutual Fund schemes. It answers from **5 publi
 
 Run `source .venv/bin/activate` before the commands above.
 
-- **Refresh data** (re-fetch the 5 pages and rebuild the index): `python -m scripts.ingest` or `REINGEST=1 ./run.sh`
+- **Refresh data** (re-fetch the 5 pages and rebuild the index): `python -m scripts.ingest` or `REINGEST=1 ./run.sh`. Commit the updated `data/raw/` so deploys pick it up.
 - **Evaluate:** `python -m scripts.eval` (22 checks: facts, clarifying questions, refusals, performance questions, PII)
 
 ## Behaviour
@@ -48,6 +48,16 @@ Run `source .venv/bin/activate` before the commands above.
 | Performance ("returns", "which performed better") | No numbers; link to the official HDFC MF factsheets |
 | PII (PAN, Aadhaar, phone, email, OTP, account no.) | Blocked in the browser **and** on the server; never stored or logged |
 | Not in the sources | Says so honestly and links the closest source page |
+
+## Deploy to Render
+
+The repo includes a [render.yaml](render.yaml) blueprint (free plan).
+
+1. In Render: **New → Blueprint**, connect GitHub and pick this repo.
+2. When asked, paste your **GROQ_API_KEY** (it's stored as a Render secret, never in the repo).
+3. Click **Apply**. The build installs dependencies and builds the ChromaDB index from the saved pages in `data/raw/` (no scraping at deploy time). First deploy takes a few minutes.
+
+Free Render services sleep after about 15 minutes without traffic, so the first request after a pause can take 30–60 seconds.
 
 ## Notes
 

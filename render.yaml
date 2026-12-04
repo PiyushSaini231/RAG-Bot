@@ -1,0 +1,21 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Deploy: Render dashboard -> New -> Blueprint -> pick this repo.
+services:
+  - type: web
+    name: rag-bot
+    runtime: python
+    plan: free
+    # Install deps, then build the ChromaDB index from the saved pages in data/raw/
+    # (no scraping at deploy time). Also downloads the all-MiniLM-L6-v2 ONNX model once.
+    buildCommand: pip install -r requirements.txt && python -m scripts.ingest --skip-load
+    startCommand: uvicorn app.server:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.2
+      - key: LLM_PROVIDER
+        value: groq
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: GROQ_API_KEY
+        sync: false   # Render asks you to paste this secret when you create the service
