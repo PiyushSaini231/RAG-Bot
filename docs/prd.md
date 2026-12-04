@@ -6,6 +6,8 @@
 | **Platform reference** | Groww — https://groww.in/ |
 | **AMC** | HDFC Mutual Fund |
 | **Type** | Demo / working prototype (RAG) |
+| **Live demo** | https://rag-bot-661s.onrender.com |
+| **Code** | https://github.com/PiyushSaini231/RAG-Bot |
 | **LLM** | Groq (default, `qwen/qwen3.8-27b`); Mistral AI and Google Gemini supported via `LLM_PROVIDER` |
 | **Embeddings** | `all-MiniLM-L6-v2` (ONNX build bundled with ChromaDB; no PyTorch) |
 | **Vector DB** | ChromaDB (local, persistent) |

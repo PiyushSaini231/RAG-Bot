@@ -1,8 +1,10 @@
 # HDFC Mutual Fund FAQ Assistant (RAG)
 
+**Live demo:** https://rag-bot-661s.onrender.com  (free hosting: the first visit after a pause can take 30–60 seconds to wake up)
+
 A facts-only FAQ chatbot for HDFC Mutual Fund schemes. It answers from **5 public Groww pages only**, gives **one source link per answer**, keeps answers to **3 sentences or fewer**, and **never gives investment advice**.
 
-- **Docs:** [PRD](docs/prd.md) · [Architecture](docs/architecture.md) · [Implementation plan](docs/implementation.md)
+- **Docs:** [PRD](docs/prd.md) · [Architecture](docs/architecture.md) · [Implementation plan](docs/implementation.md) · [Submission document (PDF)](deliverables/HDFC_MF_FAQ_Assistant_Submission.pdf)
 - **Stack:** all-MiniLM-L6-v2 embeddings · ChromaDB · Groq (default), Mistral AI or Google Gemini · FastAPI · vanilla HTML/CSS/JS UI
 
 ## Quick start
